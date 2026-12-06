@@ -15,7 +15,7 @@
     "fonts": "next/font/google",
     "contentSource": "src/data/content.ts"
   },
-  "lastSyncedAt": "2026-12-06T05:20:00.000Z",
+  "lastSyncedAt": "2026-12-06T05:27:00.000Z",
   "pages": {
     "augiA20Il": {
       "type": "WebPageNode",
@@ -26,7 +26,7 @@
         "KjEoLrF_Q": { "name": "Tablet", "width": 810 },
         "SbXZ7nwjU": { "name": "Phone", "width": 390 }
       },
-      "sectionsSynced": ["Hero"]
+      "sectionsSynced": ["Hero", "About", "Capabilities"]
     }
   },
   "layoutTemplates": {
@@ -52,5 +52,5 @@
     "rejectedSets": ["token-set-b-graphite-systems (REJECTED 2026-12-06)"],
     "decisionLog": "docs/design-decisions.md"
   },
-  "notes": "Phase 2: Locked Token Set A with verified WCAG AA contrast fixes, archived Set B, and built + mirrored Navbar and Hero section across Desktop/Tablet/Phone."
+  "notes": "Phase 3: Added About (bio + Education, CGPA omitted) and Capabilities (5 rows + Core Stack) in Framer and Next.js across 360/390/810/1200+."
 }
