@@ -8,11 +8,14 @@
   },
   "stack": {
     "framework": "next-app-router",
+    "output": "export",
     "language": "typescript",
     "styling": "tailwindcss-v4",
-    "animation": "motion"
+    "animation": "motion",
+    "fonts": "next/font/google",
+    "contentSource": "src/data/content.ts"
   },
-  "lastSyncedAt": null,
+  "lastSyncedAt": "2026-12-06T04:55:00.000Z",
   "pages": {
     "augiA20Il": {
       "type": "WebPageNode",
@@ -23,5 +26,9 @@
   "layoutTemplates": {},
   "components": {},
   "collections": {},
-  "notes": "Initial scaffold created. Pending Framer MCP re-authentication to inspect the live tree and mirror existing Framer content."
+  "tokens": {
+    "status": "phase-1-pending-selection",
+    "candidates": ["token-set-a-obsidian-serif", "token-set-b-graphite-precision"]
+  },
+  "notes": "Phase 1: Configured Next.js 15 static export, generated src/data/content.ts from portfolio-content.md, and added two dark editorial token set candidates in Framer and code awaiting selection."
 }
