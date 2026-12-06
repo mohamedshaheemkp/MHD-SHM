@@ -1,30 +1,48 @@
 @import "tailwindcss";
 
 /*
- * Phase 1 Token Candidates (no final palette applied until user selects A or B)
- * Mirrors Framer ColorStyleTokenNode & TextStylePresetNode definitions.
+ * Locked Design Tokens — Token Set A ("Obsidian Editorial")
+ * Mirrors Framer ColorStyleTokenNode & TextStylePresetNode definitions (Set A/*).
  */
 
 :root {
-  /* Semantic fallbacks (neutral until token set A or B is activated) */
+  /* Surfaces */
   --bg-primary: #0b0b0c;
   --bg-surface: #131316;
   --bg-elevated: #1a1a1f;
+
+  /* Borders: subtle is decorative only; control >= 3.0:1 on bg/surface/elevated */
   --border-subtle: #26262c;
+  --border-control: #6c6a64;
+
+  /* Typography colors: muted >= 4.5:1 on bg/surface/elevated */
   --text-primary: #f2efe9;
-  --text-secondary: #9e9a93;
-  --text-muted: #68655e;
+  --text-secondary: #aba69e;
+  --text-muted: #8f8b82;
+
+  /* Accent: text on accent fills must be --accent-ink (#0b0b0c, 6.08:1) */
   --accent: #ff5226;
   --accent-ink: #0b0b0c;
 
-  --font-display: var(--font-a-display), Georgia, serif;
-  --font-sans: var(--font-a-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-a-mono), ui-monospace, monospace;
+  /* Font stacks via next/font/google */
+  --font-display: var(--font-display-base), Georgia, serif;
+  --font-sans: var(--font-sans-base), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-base), ui-monospace, monospace;
 
-  /* Shared spacing scale */
+  /* Type scale */
+  --type-hero-size: clamp(2.25rem, 6.2vw, 4.5rem); /* 36px -> 72px */
+  --type-hero-line: 0.96;
+  --type-hero-track: -0.025em;
+  --type-h2-size: clamp(1.5rem, 3vw, 2.125rem);   /* 24px -> 34px */
+  --type-h2-line: 1.12;
+  --type-h3-size: 1.375rem;                       /* 22px */
+  --type-body-size: 1rem;                         /* 16px */
+  --type-body-line: 1.6;
+  --type-meta-size: 0.75rem;                      /* 12px */
+
+  /* Spacing & Layout */
   --space-1: 0.25rem; /* 4px */
   --space-2: 0.5rem;  /* 8px */
-  --space-3: 0.75rem; /* 12px */
   --space-4: 1rem;    /* 16px */
   --space-5: 1.5rem;  /* 24px */
   --space-6: 2rem;    /* 32px */
@@ -33,98 +51,16 @@
   --space-9: 7rem;    /* 112px */
   --container-max: 70rem; /* 1120px */
 
-  /* Radii & Motion defaults */
-  --radius-card: 4px;
-  --radius-control: 4px;
-  --radius-pill: 9999px;
-  --duration-enter: 550ms;
-  --duration-hover: 220ms;
-  --duration-press: 140ms;
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ==========================================================================
-   Token Set A — "Obsidian Editorial"
-   Editorial serif display + precision sans + warm bone + Swiss vermilion
-   ========================================================================== */
-[data-token-set="a"] {
-  --bg-primary: #0b0b0c;
-  --bg-surface: #131316;
-  --bg-elevated: #1a1a1f;
-  --border-subtle: #26262c;
-  --text-primary: #f2efe9;
-  --text-secondary: #9e9a93;
-  --text-muted: #68655e;
-  --accent: #ff5226;
-  --accent-ink: #0b0b0c;
-
-  --font-display: var(--font-a-display), Georgia, serif;
-  --font-sans: var(--font-a-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-a-mono), ui-monospace, monospace;
-
-  --type-hero-size: clamp(2.5rem, 6vw, 4.25rem); /* 40px -> 68px */
-  --type-hero-line: 0.98;
-  --type-hero-track: -0.025em;
-  --type-h2-size: clamp(1.75rem, 3vw, 2.25rem);   /* 28px -> 36px */
-  --type-h2-line: 1.08;
-  --type-h3-size: 1.375rem;                       /* 22px */
-  --type-body-size: 1rem;                         /* 16px */
-  --type-body-line: 1.6;
-  --type-meta-size: 0.75rem;                      /* 12px */
-
-  --container-max: 70rem; /* 1120px */
-  --section-py: 7rem;     /* 112px */
-
+  /* Radii */
   --radius-card: 4px;
   --radius-control: 2px;
   --radius-pill: 9999px;
 
+  /* Motion */
   --duration-enter: 550ms;
   --duration-hover: 220ms;
   --duration-press: 140ms;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ==========================================================================
-   Token Set B — "Graphite Systems"
-   Geometric grotesk display + crisp UI sans + alabaster + precision cobalt
-   ========================================================================== */
-[data-token-set="b"] {
-  --bg-primary: #09090b;
-  --bg-surface: #111114;
-  --bg-elevated: #18181d;
-  --border-subtle: #222229;
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #64646e;
-  --accent: #6e9eff;
-  --accent-ink: #09090b;
-
-  --font-display: var(--font-b-display), system-ui, sans-serif;
-  --font-sans: var(--font-b-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-b-mono), ui-monospace, monospace;
-
-  --type-hero-size: clamp(2.125rem, 5vw, 3.5rem); /* 34px -> 56px */
-  --type-hero-line: 1.04;
-  --type-hero-track: -0.03em;
-  --type-h2-size: clamp(1.5rem, 2.8vw, 2rem);     /* 24px -> 32px */
-  --type-h2-line: 1.12;
-  --type-h3-size: 1.25rem;                        /* 20px */
-  --type-body-size: 0.96875rem;                   /* 15.5px */
-  --type-body-line: 1.6;
-  --type-meta-size: 0.75rem;                      /* 12px */
-
-  --container-max: 67.5rem; /* 1080px */
-  --section-py: 6rem;       /* 96px */
-
-  --radius-card: 8px;
-  --radius-control: 6px;
-  --radius-pill: 9999px;
-
-  --duration-enter: 380ms;
-  --duration-hover: 160ms;
-  --duration-press: 100ms;
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -132,6 +68,7 @@
   --color-bg-surface: var(--bg-surface);
   --color-bg-elevated: var(--bg-elevated);
   --color-border-subtle: var(--border-subtle);
+  --color-border-control: var(--border-control);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
@@ -144,17 +81,30 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root,
-  [data-token-set="a"],
-  [data-token-set="b"] {
+  :root {
     --duration-enter: 0ms;
     --duration-hover: 0ms;
     --duration-press: 0ms;
   }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
