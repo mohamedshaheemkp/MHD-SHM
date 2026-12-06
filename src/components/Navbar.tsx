@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { portfolioContent } from "@/data/content";
 
@@ -22,6 +22,7 @@ const DRAWER_ITEMS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -29,6 +30,7 @@ export function Navbar() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        toggleRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -77,6 +79,7 @@ export function Navbar() {
         </nav>
 
         <button
+          ref={toggleRef}
           type="button"
           aria-expanded={open}
           aria-controls="mobile-nav-drawer"

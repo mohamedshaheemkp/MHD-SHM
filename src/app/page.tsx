@@ -17,13 +17,13 @@ export default function HomePage() {
       };
 
   return (
-    <div id="top" className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div id="top" className="min-h-[100dvh] bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar />
 
       <main>
         <section
           aria-labelledby="hero-heading"
-          className="mx-auto w-full max-w-[var(--container-max)] px-5 py-12 sm:px-8 sm:py-[72px] lg:px-10 lg:py-24"
+          className="mx-auto flex min-h-[min(calc(100svh-72px),680px)] w-full max-w-[var(--container-max)] flex-col justify-center px-5 py-12 sm:px-8 sm:py-[72px] lg:px-10 lg:py-24"
         >
           <motion.div {...enterProps} className="flex flex-col gap-9">
             <div className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-center sm:justify-between">

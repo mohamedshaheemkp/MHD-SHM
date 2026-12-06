@@ -43,7 +43,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={fontClasses}>
-      <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
+      <body className="min-h-[100dvh] bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
         {children}
       </body>
     </html>
