@@ -1,0 +1,27 @@
+{
+  "framer": {
+    "projectId": "icjx0dbCtKSoX38iH76p",
+    "title": "MHD SHM",
+    "url": "https://framer.com/projects/icjx0dbCtKSoX38iH76p",
+    "branch": "main",
+    "customFonts": ["Operetta 8", "Helvetica Neue"]
+  },
+  "stack": {
+    "framework": "next-app-router",
+    "language": "typescript",
+    "styling": "tailwindcss-v4",
+    "animation": "motion"
+  },
+  "lastSyncedAt": null,
+  "pages": {
+    "augiA20Il": {
+      "type": "WebPageNode",
+      "file": "src/app/page.tsx",
+      "synced": false
+    }
+  },
+  "layoutTemplates": {},
+  "components": {},
+  "collections": {},
+  "notes": "Initial scaffold created. Pending Framer MCP re-authentication to inspect the live tree and mirror existing Framer content."
+}
