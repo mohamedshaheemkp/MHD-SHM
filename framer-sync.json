@@ -15,7 +15,7 @@
     "fonts": "next/font/google",
     "contentSource": "src/data/content.ts"
   },
-  "lastSyncedAt": "2026-12-06T05:27:00.000Z",
+  "lastSyncedAt": "2026-12-14T19:18:00.000Z",
   "pages": {
     "augiA20Il": {
       "type": "WebPageNode",
@@ -26,7 +26,17 @@
         "KjEoLrF_Q": { "name": "Tablet", "width": 810 },
         "SbXZ7nwjU": { "name": "Phone", "width": 390 }
       },
-      "sectionsSynced": ["Hero", "About", "Capabilities"]
+      "sectionsSynced": [
+        "Hero",
+        "Hero Details",
+        "About",
+        "Capabilities",
+        "Projects",
+        "Design",
+        "Experience",
+        "Certificates",
+        "Contact & Footer"
+      ]
     }
   },
   "layoutTemplates": {
@@ -43,6 +53,24 @@
       "name": "Navbar",
       "file": "src/components/Navbar.tsx",
       "synced": true
+    },
+    "codeFile/iPYP7iV:default": {
+      "type": "CodeComponent",
+      "name": "Grain",
+      "file": "src/components/Effects.tsx",
+      "synced": true
+    },
+    "codeFile/Y6xR1QG:default": {
+      "type": "CodeComponent",
+      "name": "CursorTrail",
+      "file": "src/components/Effects.tsx",
+      "synced": true
+    },
+    "codeFile/LyYNjsj:default": {
+      "type": "CodeComponent",
+      "name": "ParticleWordmark",
+      "file": "src/components/Effects.tsx",
+      "synced": true
     }
   },
   "collections": {},
@@ -52,5 +80,5 @@
     "rejectedSets": ["token-set-b-graphite-systems (REJECTED 2026-12-06)"],
     "decisionLog": "docs/design-decisions.md"
   },
-  "notes": "Phase 3: Added About (bio + Education, CGPA omitted) and Capabilities (5 rows + Core Stack) in Framer and Next.js across 360/390/810/1200+."
+  "notes": "Carried over effects (Grain, CursorTrail, ParticleWordmark with touch/reduced-motion safety) and layout patterns (4-col Hero Details, Project Cards, Brief Design grid, Experience timeline, Grouped Certificates, Footer Wordmark) from Free-Portfolio-copy (M8XfWuMQiafg5pmgJbY6, read-only) into MHD SHM and mirrored to Next.js."
 }
