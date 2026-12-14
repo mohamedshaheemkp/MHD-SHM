@@ -15,7 +15,7 @@
     "fonts": "next/font/google",
     "contentSource": "src/data/content.ts"
   },
-  "lastSyncedAt": "2026-12-14T19:18:00.000Z",
+  "lastSyncedAt": "2026-12-14T19:25:00.000Z",
   "pages": {
     "augiA20Il": {
       "type": "WebPageNode",
@@ -80,5 +80,5 @@
     "rejectedSets": ["token-set-b-graphite-systems (REJECTED 2026-12-06)"],
     "decisionLog": "docs/design-decisions.md"
   },
-  "notes": "Carried over effects (Grain, CursorTrail, ParticleWordmark with touch/reduced-motion safety) and layout patterns (4-col Hero Details, Project Cards, Brief Design grid, Experience timeline, Grouped Certificates, Footer Wordmark) from Free-Portfolio-copy (M8XfWuMQiafg5pmgJbY6, read-only) into MHD SHM and mirrored to Next.js."
+  "notes": "Applied Sam Ortega studio layout polish in MHD SHM and mirrored to Next.js: floating pill glass Navbar with vermilion Resume CTA, monumental auto-fit Hero + 4-up preview strip + 4-col spec strip, centered Project/Design headers, 16px showcase cards with radial-spotlight placeholder stages, circular Back-to-Top button, and interactive Effects (Grain, CursorTrail, ParticleWordmark) with touch/reduced-motion safety. Free-Portfolio-copy (M8XfWuMQiafg5pmgJbY6) kept read-only."
 }
