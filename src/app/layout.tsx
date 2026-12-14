@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { CursorTrail, Grain } from "@/components/Effects";
 import { portfolioContent } from "@/data/content";
 import "./globals.css";
 
@@ -44,6 +45,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontClasses}>
       <body className="min-h-[100dvh] bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
+        <Grain />
+        <CursorTrail />
         {children}
       </body>
     </html>
