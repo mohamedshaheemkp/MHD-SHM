@@ -5,6 +5,33 @@ import { ParticleWordmark } from "@/components/Effects";
 import { Navbar } from "@/components/Navbar";
 import { portfolioContent } from "@/data/content";
 
+const HERO_PREVIEW_REEL = [
+  {
+    title: "AgriAI",
+    meta: "2025–2026 · CV",
+    href: "#projects",
+    accentGlow: true,
+  },
+  {
+    title: "Smart Folder Organiser",
+    meta: "2026 · Automation",
+    href: "#projects",
+    accentGlow: false,
+  },
+  {
+    title: "Revoro Mods",
+    meta: "2025 · Brand ID",
+    href: "#design",
+    accentGlow: true,
+  },
+  {
+    title: "Royal Gryphon",
+    meta: "2022 · Motion",
+    href: "#design",
+    accentGlow: false,
+  },
+] as const;
+
 export default function HomePage() {
   const prefersReducedMotion = useReducedMotion();
   const {
@@ -31,7 +58,7 @@ export default function HomePage() {
   const revealProps = prefersReducedMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 12 },
+        initial: { opacity: 0, y: 14 },
         whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, amount: 0.12 },
         transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
@@ -48,10 +75,10 @@ export default function HomePage() {
         {/* Hero Section */}
         <section
           aria-labelledby="hero-heading"
-          className="mx-auto flex min-h-[min(calc(100svh-72px),680px)] w-full max-w-[var(--container-max)] flex-col justify-center px-5 py-12 sm:px-8 sm:py-[72px] lg:px-10 lg:py-24"
+          className="mx-auto flex min-h-[min(calc(100svh-80px),760px)] w-full max-w-[var(--container-max)] flex-col justify-center px-5 pt-8 pb-11 sm:px-8 sm:pt-11 sm:pb-14 lg:px-10 lg:pt-14 lg:pb-[72px]"
         >
-          <motion.div {...enterProps} className="flex flex-col gap-9">
-            <div className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-center sm:justify-between">
+          <motion.div {...enterProps} className="flex flex-col gap-8">
+            <div className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
                 {identity.location}
               </p>
@@ -63,12 +90,12 @@ export default function HomePage() {
             <div className="flex flex-col gap-5">
               <h1
                 id="hero-heading"
-                className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,6.2vw,4.5rem)] leading-[0.96] font-normal tracking-[-0.025em] text-[var(--text-primary)]"
+                className="font-[family-name:var(--font-display)] text-[var(--type-hero-size)] leading-[var(--type-hero-line)] font-normal tracking-[var(--type-hero-track)] text-[var(--text-primary)]"
               >
                 {identity.name}
               </h1>
 
-              <p className="max-w-[46rem] text-[clamp(1.125rem,2.2vw,1.5rem)] leading-[1.35] font-normal tracking-[-0.01em] text-[var(--text-primary)]">
+              <p className="max-w-[46rem] text-[clamp(1.125rem,2.1vw,1.5rem)] leading-[1.35] font-normal tracking-[-0.01em] text-[var(--text-primary)]">
                 {identity.tagline}
               </p>
 
@@ -114,6 +141,34 @@ export default function HomePage() {
               <p className="max-w-[24rem] font-[family-name:var(--font-display)] text-lg leading-[1.45] text-[var(--text-secondary)] italic">
                 {identity.voiceLine}
               </p>
+            </div>
+
+            {/* 4-up Studio Preview Strip (no stock images, no Clothmate) */}
+            <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3.5">
+              {HERO_PREVIEW_REEL.map((item) => (
+                <a
+                  key={item.title}
+                  href={item.href}
+                  style={{
+                    background: item.accentGlow
+                      ? "radial-gradient(circle at 50% 0%, rgba(255, 82, 38, 0.14) 0%, rgba(19, 19, 22, 1) 75%)"
+                      : "radial-gradient(circle at 50% 0%, rgba(242, 239, 233, 0.08) 0%, rgba(19, 19, 22, 1) 75%)",
+                  }}
+                  className="group flex min-h-[136px] flex-col justify-between rounded-[14px] border border-[var(--border-subtle)] p-3.5 transition-colors duration-200 hover:border-[var(--border-control)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:min-h-[168px] sm:p-4"
+                >
+                  <span className="font-[family-name:var(--font-mono)] text-[11px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                    Asset Pending
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <span className="font-[family-name:var(--font-display)] text-lg leading-[1.1] text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-[22px]">
+                      {item.title}
+                    </span>
+                    <span className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                      {item.meta}
+                    </span>
+                  </div>
+                </a>
+              ))}
             </div>
 
             {/* Carried-over 4-column spec strip */}
@@ -166,7 +221,7 @@ export default function HomePage() {
         >
           <motion.div
             {...revealProps}
-            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-[72px]"
+            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-14 sm:px-8 sm:py-[72px] lg:px-10 lg:py-24"
           >
             <div className="flex flex-col gap-2.5">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
@@ -174,7 +229,7 @@ export default function HomePage() {
               </p>
               <h2
                 id="about-heading"
-                className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
+                className="font-[family-name:var(--font-display)] text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
               >
                 About
               </h2>
@@ -187,7 +242,7 @@ export default function HomePage() {
 
               <aside
                 aria-label="Education"
-                className="flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
+                className="flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7"
               >
                 <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--accent)] uppercase">
                   Education
@@ -214,7 +269,7 @@ export default function HomePage() {
         >
           <motion.div
             {...revealProps}
-            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-[72px]"
+            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-14 sm:px-8 sm:py-[72px] lg:px-10 lg:py-24"
           >
             <div className="flex flex-col gap-2.5">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
@@ -222,7 +277,7 @@ export default function HomePage() {
               </p>
               <h2
                 id="capabilities-heading"
-                className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
+                className="font-[family-name:var(--font-display)] text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
               >
                 Capabilities
               </h2>
@@ -270,7 +325,7 @@ export default function HomePage() {
           </motion.div>
         </section>
 
-        {/* Section 03: Engineering Projects */}
+        {/* Section 03: Engineering Projects (Centered Editorial Header + 16px Showcase Cards) */}
         <section
           id="projects"
           aria-labelledby="projects-heading"
@@ -278,25 +333,28 @@ export default function HomePage() {
         >
           <motion.div
             {...revealProps}
-            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-9 px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-[72px]"
+            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-12 px-5 py-14 sm:px-8 sm:py-[72px] lg:px-10 lg:py-28"
           >
-            <div className="flex flex-col gap-2.5">
+            <div className="mx-auto flex max-w-[32.5rem] flex-col items-center gap-2.5 text-center">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
                 03 / Selected Engineering
               </p>
               <h2
                 id="projects-heading"
-                className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
+                className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.025em] text-[var(--text-primary)]"
               >
                 Engineering Projects
               </h2>
+              <p className="text-[var(--type-body-size)] leading-[1.6] text-[var(--text-secondary)]">
+                Computer vision, file-system automation, and confidential engineering work.
+              </p>
             </div>
 
-            <div className="flex flex-col gap-6">
-              {engineeringProjects.map((project) => (
+            <div className="flex flex-col gap-7">
+              {engineeringProjects.map((project, idx) => (
                 <article
                   key={project.id}
-                  className="flex flex-col gap-6 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-8"
+                  className="flex flex-col gap-6 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-8 lg:p-9"
                 >
                   <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
                     <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
@@ -317,7 +375,13 @@ export default function HomePage() {
                     <div
                       role="img"
                       aria-label={project.visualPlaceholder.alt}
-                      className="flex min-h-[180px] flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] border border-dashed border-[var(--border-control)] bg-[var(--bg-primary)] p-7 text-center sm:min-h-[220px]"
+                      style={{
+                        background:
+                          idx === 0
+                            ? "radial-gradient(circle at 50% 0%, rgba(255, 82, 38, 0.12) 0%, rgba(11, 11, 12, 1) 75%)"
+                            : "radial-gradient(circle at 50% 0%, rgba(242, 239, 233, 0.08) 0%, rgba(11, 11, 12, 1) 75%)",
+                      }}
+                      className="flex min-h-[190px] flex-col items-center justify-center gap-2 rounded-[var(--radius-stage)] border border-dashed border-[var(--border-control)] p-7 text-center sm:min-h-[240px] lg:min-h-[300px]"
                     >
                       <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-secondary)] uppercase">
                         {project.visualPlaceholder.label}
@@ -422,7 +486,7 @@ export default function HomePage() {
           </motion.div>
         </section>
 
-        {/* Section 04: Design (Brief Mentions Only) */}
+        {/* Section 04: Design (Centered Editorial Header + Brief Mentions) */}
         <section
           id="design"
           aria-labelledby="design-heading"
@@ -430,30 +494,39 @@ export default function HomePage() {
         >
           <motion.div
             {...revealProps}
-            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-[72px]"
+            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-12 px-5 py-14 sm:px-8 sm:py-[72px] lg:px-10 lg:py-28"
           >
-            <div className="flex flex-col gap-2.5">
+            <div className="mx-auto flex max-w-[32.5rem] flex-col items-center gap-2.5 text-center">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
                 04 / Visual &amp; Brand Work
               </p>
               <h2
                 id="design-heading"
-                className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
+                className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.025em] text-[var(--text-primary)]"
               >
                 Design
               </h2>
+              <p className="text-[var(--type-body-size)] leading-[1.6] text-[var(--text-secondary)]">
+                Brief mentions of brand identity, poster work, and motion studies.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {designSection.mentions.map((item) => (
+              {designSection.mentions.map((item, idx) => (
                 <article
                   key={item.id}
-                  className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
+                  className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7"
                 >
                   <div
                     role="img"
                     aria-label={item.visualPlaceholder.alt}
-                    className="flex h-[170px] items-center justify-center rounded-[var(--radius-control)] border border-dashed border-[var(--border-control)] bg-[var(--bg-primary)] p-5 text-center"
+                    style={{
+                      background:
+                        idx === 0
+                          ? "radial-gradient(circle at 50% 0%, rgba(255, 82, 38, 0.1) 0%, rgba(11, 11, 12, 1) 75%)"
+                          : "radial-gradient(circle at 50% 0%, rgba(242, 239, 233, 0.07) 0%, rgba(11, 11, 12, 1) 75%)",
+                    }}
+                    className="flex h-[170px] items-center justify-center rounded-[10px] border border-dashed border-[var(--border-control)] p-5 text-center sm:h-[220px]"
                   >
                     <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-secondary)] uppercase">
                       {item.visualPlaceholder.label}
@@ -481,7 +554,7 @@ export default function HomePage() {
                 {designSection.additionalWork.map((work) => (
                   <div
                     key={work.title}
-                    className="flex flex-col gap-1.5 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4.5"
+                    className="flex flex-col gap-1.5 rounded-[var(--radius-stage)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
                   >
                     <h3 className="text-base font-medium text-[var(--text-primary)]">
                       {work.title}
@@ -504,7 +577,7 @@ export default function HomePage() {
         >
           <motion.div
             {...revealProps}
-            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-[72px]"
+            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-14 sm:px-8 sm:py-[72px] lg:px-10 lg:py-24"
           >
             <div className="flex flex-col gap-2.5">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
@@ -512,7 +585,7 @@ export default function HomePage() {
               </p>
               <h2
                 id="experience-heading"
-                className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
+                className="font-[family-name:var(--font-display)] text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
               >
                 Experience
               </h2>
@@ -552,7 +625,7 @@ export default function HomePage() {
         >
           <motion.div
             {...revealProps}
-            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-[72px]"
+            className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-8 px-5 py-14 sm:px-8 sm:py-[72px] lg:px-10 lg:py-24"
           >
             <div className="flex flex-col gap-2.5">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
@@ -560,7 +633,7 @@ export default function HomePage() {
               </p>
               <h2
                 id="certificates-heading"
-                className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
+                className="font-[family-name:var(--font-display)] text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[var(--text-primary)]"
               >
                 Certificates
               </h2>
@@ -570,7 +643,7 @@ export default function HomePage() {
               {certificates.map((cert) => (
                 <article
                   key={cert.title}
-                  className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
+                  className="flex flex-col gap-2 rounded-[var(--radius-stage)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
                 >
                   <span
                     className={`font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] tabular-nums uppercase ${
@@ -603,13 +676,13 @@ export default function HomePage() {
         id="contact"
         className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]"
       >
-        <div className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-10 px-5 pt-10 pb-8 sm:px-8 sm:pt-14 lg:px-10 lg:pt-[72px] lg:pb-10">
+        <div className="mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-10 px-5 pt-14 pb-8 sm:px-8 sm:pt-[72px] lg:px-10 lg:pt-24 lg:pb-10">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
             <div className="flex max-w-[34rem] flex-col gap-3">
               <p className="font-[family-name:var(--font-mono)] text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
                 07 / Contact &amp; Links
               </p>
-              <h2 className="font-[family-name:var(--font-display)] text-[var(--type-h2-size)] leading-[var(--type-h2-line)] font-normal tracking-[-0.02em] text-[var(--text-primary)]">
+              <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[var(--text-primary)]">
                 Let’s build something purposeful.
               </h2>
               <p className="text-[var(--type-body-size)] leading-[1.6] text-[var(--text-secondary)]">
@@ -664,9 +737,9 @@ export default function HomePage() {
             </p>
             <a
               href="#top"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-control)] px-3.5 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.06em] text-[var(--text-primary)] uppercase transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              aria-label="Back to top"
+              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[var(--border-control)] font-[family-name:var(--font-mono)] text-sm text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
-              <span>Top</span>
               <span aria-hidden="true">↑</span>
             </a>
           </div>

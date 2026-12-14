@@ -38,11 +38,11 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-[72px] w-full max-w-[var(--container-max)] items-center justify-between px-5 sm:px-8 lg:px-10">
+    <header className="sticky top-0 z-40 px-4 pt-3 sm:px-8 sm:pt-3.5 lg:px-10 lg:pt-4">
+      <div className="mx-auto flex h-[58px] w-full max-w-[var(--container-max)] items-center justify-between rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]/88 px-3.5 backdrop-blur-md sm:h-[60px] sm:px-4.5">
         <a
           href="#top"
-          className="inline-flex min-h-[44px] items-center gap-2.5 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.08em] text-[var(--text-primary)] uppercase transition-colors duration-200 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="inline-flex min-h-[44px] items-center gap-2.5 px-1 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.08em] text-[var(--text-primary)] uppercase transition-colors duration-200 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <span
             aria-hidden="true"
@@ -70,7 +70,7 @@ export function Navbar() {
               href={portfolioContent.links.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-control)] px-3.5 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.06em] text-[var(--text-primary)] uppercase transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-4.5 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.06em] text-[var(--accent-ink)] uppercase transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               <span>Resume</span>
               <span aria-hidden="true">↗</span>
@@ -85,7 +85,7 @@ export function Navbar() {
           aria-controls="mobile-nav-drawer"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-control)] text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:hidden"
+          className="inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border-control)] text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:hidden"
         >
           {open ? (
             <svg
@@ -122,9 +122,9 @@ export function Navbar() {
               duration: prefersReducedMotion ? 0 : 0.25,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] md:hidden"
+            className="mx-auto mt-2 max-w-[var(--container-max)] overflow-hidden rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] md:hidden"
           >
-            <div className="flex flex-col gap-1 px-5 pt-3 pb-6">
+            <div className="flex flex-col gap-1 px-4 pt-2 pb-5">
               {DRAWER_ITEMS.map((item) => (
                 <a
                   key={item.href}
@@ -148,7 +148,7 @@ export function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className="mt-3 inline-flex min-h-[44px] items-center justify-between rounded-[var(--radius-control)] border border-[var(--border-control)] px-3.5 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.06em] text-[var(--text-primary)] uppercase transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="mt-3 inline-flex min-h-[44px] items-center justify-between rounded-full bg-[var(--accent)] px-4.5 font-[family-name:var(--font-mono)] text-xs font-medium tracking-[0.06em] text-[var(--accent-ink)] uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   <span>Resume</span>
                   <span aria-hidden="true">↗</span>

@@ -30,11 +30,11 @@
   --font-mono: var(--font-mono-base), ui-monospace, monospace;
 
   /* Type scale */
-  --type-hero-size: clamp(2.25rem, 6.2vw, 4.5rem); /* 36px -> 72px */
-  --type-hero-line: 0.96;
-  --type-hero-track: -0.025em;
-  --type-h2-size: clamp(1.5rem, 3vw, 2.125rem);   /* 24px -> 34px */
-  --type-h2-line: 1.12;
+  --type-hero-size: clamp(2.3rem, 8.6vw, 7.6rem); /* ~37px at 360/375 -> 121px on 1440px */
+  --type-hero-line: 0.92;
+  --type-hero-track: -0.03em;
+  --type-h2-size: clamp(1.875rem, 4vw, 3rem);     /* 30px -> 48px */
+  --type-h2-line: 1.05;
   --type-h3-size: 1.375rem;                       /* 22px */
   --type-body-size: 1rem;                         /* 16px */
   --type-body-line: 1.6;
@@ -52,8 +52,9 @@
   --container-max: 70rem; /* 1120px */
 
   /* Radii */
-  --radius-card: 4px;
-  --radius-control: 2px;
+  --radius-card: 16px;
+  --radius-stage: 12px;
+  --radius-control: 4px;
   --radius-pill: 9999px;
 
   /* Motion */
