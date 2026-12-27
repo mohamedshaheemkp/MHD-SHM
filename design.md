@@ -68,3 +68,10 @@ Define as Framer `ColorStyleTokenNode`s first, then mirror to `:root` / `@theme`
 2. **Theme**: Light or dark base, plus one accent color?
 3. **Routes**: Single page (`/`) or additional pages (`/work`, `/about`, `/contact`)?
 4. **Content / References**: Any CMS collections (projects, notes) or visual references to match?
+
+
+
+
+
+
+https://samortega.framer.website/
